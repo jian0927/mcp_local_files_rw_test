@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-local-files-rw-test"
+version = "0.1.0"
+description = "Local filesystem MCP server (streamable-http)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp[cli]>=1.9.4",
+  "pydantic>=2.0.0",
+  "starlette>=0.37.0",
+  "uvicorn>=0.30.0",
+]
+
+[project.scripts]
+mcp_local_files_rw_test = "mcp_local_files_rw_test.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+package = true
